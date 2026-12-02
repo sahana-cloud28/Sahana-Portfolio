@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahana Bennur | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #090e1d;
+    --card: #141d32;
+    --purple: #a78bfa;
+    --blue: #69b7ff;
+    --pink: #ef9dd5;
+    --white: #f5f5ff;
+    --muted: #aab5ce;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.7;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    background: rgba(9,14,29,.95);
+    border-bottom: 1px solid #26314a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    padding: 70px 0;
+}
+
+.hero-content {
+    flex: 1.4;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.gradient {
+    background: linear-gradient(90deg,var(--purple),var(--blue),var(--pink));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 650px;
+}
+
+.tagline {
+    color: var(--blue);
+    letter-spacing: 3px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 23px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    border: 1px solid var(--purple);
+    transition: .3s;
+}
+
+.btn.primary {
+    background: linear-gradient(100deg,#8d75e9,#579de9);
+    border: none;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.profile {
+    width: 300px;
+    min-width: 250px;
+    height: 300px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 85px;
+    font-weight: bold;
+    background: linear-gradient(135deg,#9b7cf1,#5ba9ed,#e99bd2);
+    box-shadow: 0 0 65px #8b72e955;
+    border: 8px solid #ffffff15;
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-title {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.about-grid, .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid #293651;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+.card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.skill {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #293651;
+}
+
+.skill h3 {
+    color: var(--purple);
+    margin-bottom: 15px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.skills span {
+    background: #263252;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #d9ddff;
+}
+
+.project-label {
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.project-card h3 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.project-card .tech {
+    margin-top: 18px;
+    color: var(--blue);
+    font-size: 13px;
+}
+
+.education {
+    border-left: 3px solid var(--purple);
+    padding: 10px 25px;
+    background: linear-gradient(90deg,#171e38,transparent);
+}
+
+.education h3 {
+    font-size: 23px;
+}
+
+.education p {
+    color: var(--muted);
+}
+
+.contact {
+    text-align: center;
+    background: linear-gradient(120deg,#191a3b,#172b43);
+    padding: 50px 25px;
+    border-radius: 20px;
+}
+
+.contact p {
+    color: var(--muted);
+    margin: 15px auto 25px;
+}
+
+.contact a {
+    margin: 7px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid #293651;
+}
+
+@media(max-width:850px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    nav ul {
+        gap: 12px;
+        font-size: 13px;
+    }
+}
+
+@media(max-width:600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .about-grid,.projects-grid,.skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile {
+        width: 210px;
+        height: 210px;
+        font-size: 60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+    <div class="logo">SAHANA<span>.</span></div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="tagline">AI & DATA SCIENCE ENGINEERING STUDENT</div>
+
+        <h1>Hello, I'm <span class="gradient">Sahana Bennur</span></h1>
+
+        <p>
+            An enthusiastic Artificial Intelligence and Data Science
+            engineering student passionate about technology,
+            machine learning, software development and solving
+            real-world problems through innovative solutions.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">Explore Projects</a>
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+    </div>
+
+    <div class="profile">SB</div>
+
+</section>
+
+<section id="about">
+
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">A little introduction about my journey.</p>
+
+    <div class="about-grid">
+
+        <div class="card">
+            <h3>Who Am I?</h3>
+            <p>
+                I am Sahana Bennur, a second-year engineering student
+                specializing in Artificial Intelligence and Data Science
+                at Sambhram Institute of Technology.
+                I enjoy exploring emerging technologies and building
+                practical software solutions.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>My Career Goals</h3>
+            <p>
+                I aspire to grow as a software developer and AI/ML
+                professional. I am continuously improving my programming,
+                analytical thinking, data structures and algorithms,
+                and full-stack development skills.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="skills">
+
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-subtitle">Technologies and tools I work with and explore.</p>
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <h3>Programming Languages</h3>
+            <div class="skills">
+                <span>Python</span>
+                <span>Java</span>
+                <span>SQL</span>
+                <span>JavaScript</span>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>Web Development</h3>
+            <div class="skills">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>React.js</span>
+                <span>FastAPI</span>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>AI & Data Science</h3>
+            <div class="skills">
+                <span>Machine Learning</span>
+                <span>Data Analysis</span>
+                <span>Pandas</span>
+                <span>Scikit-learn</span>
+                <span>SHAP</span>
+                <span>LIME</span>
+                <span>Streamlit</span>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>Database</h3>
+            <div class="skills">
+                <span>PostgreSQL</span>
+                <span>SQL</span>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>DevOps & Cloud Tools</h3>
+            <div class="skills">
+                <span>Git</span>
+                <span>GitHub</span>
+                <span>Docker</span>
+                <span>Jenkins</span>
+                <span>Maven</span>
+                <span>SonarQube</span>
+                <span>Grafana</span>
+                <span>AWS</span>
+                <span>Kubernetes</span>
+                <span>Linux</span>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>Professional Skills</h3>
+            <div class="skills">
+                <span>Problem Solving</span>
+                <span>Analytical Thinking</span>
+                <span>Team Collaboration</span>
+                <span>Continuous Learning</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="projects">
+
+    <h2 class="section-title">My Projects</h2>
+    <p class="section-subtitle">Applying technology to meaningful real-world challenges.</p>
+
+    <div class="projects-grid">
+
+        <div class="card project-card">
+            <div class="project-label">MACHINE LEARNING · COMPLETED</div>
+            <h3>AttritionAI – Employee Attrition Prediction</h3>
+
+            <p>
+                Developed a machine-learning system to predict employee
+                attrition using an employee HR dataset.
+                Implemented Decision Tree and Random Forest models
+                and explored Explainable AI techniques using SHAP
+                and LIME to interpret predictions.
+                Created an interactive Streamlit dashboard.
+            </p>
+
+            <div class="tech">
+                Python | Machine Learning | SHAP | LIME | Streamlit
+            </div>
+
+            <br>
+            <a class="btn" href="https://github.com/sahana-cloud28/employee-attrition-xai" target="_blank">
+                View Project →
+            </a>
+        </div>
+
+        <div class="card project-card">
+            <div class="project-label">FULL STACK · IN DEVELOPMENT</div>
+            <h3>FoodBridge – Smart Food Donation Platform</h3>
+
+            <p>
+                Developing a social-impact platform that connects
+                surplus-food donors with verified NGOs.
+                Features include food donation management,
+                NGO verification, smart donor-NGO matching,
+                location-based discovery, food forecasting
+                and donation tracking.
+            </p>
+
+            <div class="tech">
+                Python | FastAPI | React.js | PostgreSQL | AI/ML
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="education">
+
+    <h2 class="section-title">Education</h2>
+    <p class="section-subtitle">My academic background.</p>
+
+    <div class="education">
+
+        <h3>Bachelor of Engineering (B.E.)</h3>
+
+        <p><strong>Artificial Intelligence and Data Science</strong></p>
+
+        <p>Sambhram Institute of Technology, Bengaluru</p>
+
+        <p>Second Year Engineering Student</p>
+
+    </div>
+</section>
+
+<section id="learning">
+
+    <h2 class="section-title">Continuous Learning</h2>
+    <p class="section-subtitle">Building strong foundations for my career.</p>
+
+    <div class="about-grid">
+
+        <div class="card">
+            <h3>Data Structures & Algorithms</h3>
+            <p>
+                Practising Python-based problem solving and
+                developing logical thinking through LeetCode
+                challenges.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Practical Development</h3>
+            <p>
+                Improving my skills through hands-on projects,
+                backend and frontend development, database
+                integration and version control with GitHub.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+
+    <div class="contact">
+
+        <h2 class="section-title">Let's Connect!</h2>
+
+        <p>
+            I am open to learning opportunities, technical
+            collaborations, internships and connecting with
+            people passionate about technology.
+        </p>
+
+        <a href="https://github.com/sahana-cloud28"
+           class="btn primary" target="_blank">
+            GitHub Profile
+        </a>
+
+        <a href="https://www.linkedin.com/"
+           class="btn" target="_blank">
+            LinkedIn
+        </a>
+
+        <p style="font-size:13px">
+            Add your personal email and LinkedIn profile URL here.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 Sahana Bennur | Designed & Developed with HTML and CSS</p>
+    <p>Learning Today. Building Tomorrow.</p>
+</footer>
+
+</body>
+</html>
