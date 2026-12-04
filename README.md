@@ -1,125 +1,82 @@
-# ☁️ Sahana's Portfolio | Cloud Deployment with AWS & CI/CD
+# Personal Portfolio Website | AWS Cloud Deployment & CI/CD Automation
 
 <p align="center">
-  <strong>From Code to Cloud — Automating Portfolio Deployment with DevOps</strong>
+  <strong>Designing, Hosting and Automating a Personal Portfolio with AWS and GitHub Actions</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/HTML5-Portfolio-orange?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/AWS-EC2-orange?style=for-the-badge&logo=amazonaws&logoColor=white" />
-  <img src="https://img.shields.io/badge/CI%2FCD-GitHub_Actions-blue?style=for-the-badge&logo=githubactions&logoColor=white" />
-  <img src="https://img.shields.io/badge/Web_Server-Nginx-green?style=for-the-badge&logo=nginx&logoColor=white" />
+  <img src="https://img.shields.io/badge/Frontend-HTML5-orange?style=for-the-badge&logo=html5" />
+  <img src="https://img.shields.io/badge/Cloud-AWS_EC2-orange?style=for-the-badge&logo=amazonaws" />
+  <img src="https://img.shields.io/badge/CI%2FCD-GitHub_Actions-blue?style=for-the-badge&logo=githubactions" />
+  <img src="https://img.shields.io/badge/Server-Nginx-green?style=for-the-badge&logo=nginx" />
 </p>
 
----
+## Overview
 
-## ✨ Project Overview
+A professionally designed personal portfolio website developed using HTML and CSS, deployed on Amazon EC2 and integrated with a GitHub Actions CI/CD pipeline for automated deployment.
 
-This project showcases the development and cloud deployment of my personal portfolio website using **AWS EC2 and GitHub Actions**.
+This project demonstrates practical implementation of cloud hosting, Linux server configuration, web server management, SSH authentication, version control and deployment automation.
 
-The main objective was not just to build a portfolio, but to understand how a web application moves from local development to a cloud-hosted environment through an automated CI/CD pipeline.
+## Project Highlights
 
-The website was hosted on an Ubuntu-based Amazon EC2 instance using Nginx, while GitHub Actions automated the deployment process whenever changes were pushed to the main branch.
+- Developed a responsive personal portfolio website.
+- Provisioned and configured an AWS EC2 Ubuntu instance.
+- Installed and configured Nginx as the web server.
+- Established secure SSH key-based server authentication.
+- Implemented automated deployment using GitHub Actions.
+- Configured GitHub Secrets for deployment credentials.
+- Automated website updates through GitHub push events.
 
-## 🎯 Project Objectives
+## Technology Stack
 
-- Build a professional personal portfolio using HTML and CSS.
-- Understand cloud infrastructure through Amazon EC2.
-- Configure and manage an Ubuntu Linux server.
-- Host a static website using Nginx.
-- Implement automated deployment using GitHub Actions.
-- Establish secure server authentication using SSH keys.
-
-## 🏗️ System Architecture
-
-The project follows a simple automated deployment architecture:
-
-```text
-       Developer
-           |
-           | Push Code
-           v
-     GitHub Repository
-           |
-           | Trigger Workflow
-           v
-      GitHub Actions
-           |
-           | SSH Authentication
-           | SCP File Transfer
-           v
-       AWS EC2 Instance
-        (Ubuntu Linux)
-           |
-           v
-          Nginx
-           |
-           v
-    Portfolio Website
-```
-
-## 🛠️ Technology Stack
-
-| Category | Technologies |
+| Domain | Technologies |
 |---|---|
 | Frontend | HTML5, CSS3 |
-| Cloud Platform | AWS |
-| Cloud Service | Amazon EC2 |
+| Cloud Infrastructure | AWS EC2 |
 | Operating System | Ubuntu Linux |
 | Web Server | Nginx |
 | Version Control | Git, GitHub |
-| CI/CD | GitHub Actions |
-| Remote Access | SSH |
+| CI/CD Automation | GitHub Actions |
+| Authentication | SSH |
 | File Transfer | SCP |
 
-## ⚙️ Key Features
-
-**01 — Personal Portfolio**
-
-- Professional dark-themed interface.
-- About Me and Education sections.
-- Technical skills and project showcase.
-- Career interests and contact information.
-
-**02 — Cloud Infrastructure**
-
-- Provisioned an AWS EC2 virtual machine.
-- Configured Ubuntu Linux.
-- Installed and configured Nginx.
-- Hosted the portfolio on a public endpoint.
-
-**03 — Automated CI/CD Pipeline**
-
-- Integrated GitHub Actions with the repository.
-- Configured automatic workflow execution on pushes to `main`.
-- Established SSH-based authentication.
-- Automated HTML file transfer using SCP.
-- Updated the deployed website without manually copying files.
-
-**04 — Security Configuration**
-
-- Created a separate Linux deployment user.
-- Configured SSH key-based authentication.
-- Stored private deployment credentials in GitHub Repository Secrets.
-- Avoided exposing private keys in source code.
-
-## 🔄 CI/CD Implementation
-
-The deployment process follows these stages:
-
-| Stage | Description |
-|---|---|
-| 1. Development | Modify the portfolio HTML file |
-| 2. Version Control | Push changes to GitHub |
-| 3. Trigger | GitHub Actions starts automatically |
-| 4. Authentication | Establish SSH connection to EC2 |
-| 5. Deployment | Transfer `index.html` using SCP |
-| 6. Hosting | Nginx serves the updated website |
-
-## 📂 Repository Structure
+## Deployment Architecture
 
 ```text
-Sahana-Portfolio/
+Developer
+    |
+    v
+GitHub Repository
+    |
+    v
+GitHub Actions
+    |
+    v
+SSH Authentication
+    |
+    v
+AWS EC2 (Ubuntu)
+    |
+    v
+Nginx Web Server
+    |
+    v
+Portfolio Website
+```
+
+## CI/CD Workflow
+
+1. Develop or update the portfolio website.
+2. Push code changes to the GitHub `main` branch.
+3. GitHub Actions automatically triggers the deployment workflow.
+4. SSH authenticates the deployment connection to EC2.
+5. SCP transfers the updated HTML file to the server.
+6. Nginx serves the updated website.
+
+## Repository Structure
+
+```text
+Personal-Portfolio/
 │
 ├── index.html
 │
@@ -128,43 +85,42 @@ Sahana-Portfolio/
         └── deploy.yml
 ```
 
-## 🧠 Skills & Concepts Gained
+## Security Practices
 
-Through this hands-on project, I gained practical exposure to:
+- Dedicated Linux deployment user.
+- SSH key-based authentication.
+- GitHub repository secrets for private credentials.
+- No private SSH keys committed to the repository.
 
-- Cloud infrastructure provisioning.
+## Key Learning Outcomes
+
+- AWS EC2 provisioning and cloud hosting.
 - Linux server administration.
-- SSH authentication and remote server access.
-- Web server configuration using Nginx.
+- Nginx web server configuration.
 - Git and GitHub version control.
 - CI/CD pipeline implementation.
-- Automated deployment using GitHub Actions.
-- Cloud security fundamentals.
-- Troubleshooting deployment issues.
+- Automated deployment using SSH and SCP.
+- Cloud deployment security fundamentals.
 
-## 🚀 Future Enhancements
+## Future Enhancements
 
-- Configure HTTPS using SSL/TLS.
-- Add a custom domain name.
-- Implement infrastructure automation.
-- Introduce Docker-based deployment.
-- Integrate monitoring and logging.
-- Explore advanced CI/CD practices.
+- Custom domain integration.
+- HTTPS configuration using SSL/TLS.
+- Docker-based deployment.
+- Infrastructure automation.
+- Application monitoring and logging.
 
-## 👩‍💻 About the Developer
+## Developer
 
-**Sahana Bennur**
-
+**Sahana Bennur**  
 AI & Data Science Engineering Student  
 
-Interested in Software Development, Artificial Intelligence, Cloud Computing and DevOps Engineering.
-
-- GitHub: [@sahana-cloud28](https://github.com/sahana-cloud28)
+[GitHub Profile](https://github.com/sahana-cloud28)
 
 ---
 
 <p align="center">
-  <strong>BUILD • AUTOMATE • DEPLOY • LEARN</strong>
+  <strong>BUILD. AUTOMATE. DEPLOY.</strong>
   <br/>
-  <sub>A hands-on journey into Cloud Computing and DevOps.</sub>
+  <sub>Exploring Cloud Computing and DevOps through hands-on implementation.</sub>
 </p>
