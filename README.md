@@ -156,7 +156,6 @@ Through this hands-on project, I gained practical exposure to:
 **Sahana Bennur**
 
 AI & Data Science Engineering Student  
-Sambhram Institute of Technology
 
 Interested in Software Development, Artificial Intelligence, Cloud Computing and DevOps Engineering.
 
