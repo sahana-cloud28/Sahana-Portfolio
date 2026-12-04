@@ -4,9 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sahana Bennur | Portfolio</title>
+<meta name="description" content="Sahana Bennur - AI and Data Science Engineering Student, Software Developer and Technology Enthusiast.">
+<title>Sahana Bennur | Developer Portfolio</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #08090e;
+    --surface: #11131d;
+    --surface2: #171a28;
+    --white: #f5f5fa;
+    --muted: #9296a9;
+    --purple: #a78bfa;
+    --blue: #69b7ff;
+    --pink: #ed9ed9;
+    --border: rgba(255,255,255,.09);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -14,314 +29,552 @@
     scroll-behavior: smooth;
 }
 
-:root {
-    --bg: #090e1d;
-    --card: #141d32;
-    --purple: #a78bfa;
-    --blue: #69b7ff;
-    --pink: #ef9dd5;
-    --white: #f5f5ff;
-    --muted: #aab5ce;
-}
-
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
     background: var(--bg);
     color: var(--white);
+    font-family: 'Manrope', sans-serif;
     line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
 .container {
     width: 88%;
-    max-width: 1150px;
+    max-width: 1200px;
     margin: auto;
 }
 
+::selection {
+    background: var(--purple);
+    color: #08090e;
+}
+
+/* NAVIGATION */
+
 header {
-    background: rgba(9,14,29,.95);
-    border-bottom: 1px solid #26314a;
     position: sticky;
     top: 0;
     z-index: 100;
+    background: rgba(8,9,14,.9);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
 }
 
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 0;
+    min-height: 76px;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: bold;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
 }
 
 .logo span {
     color: var(--purple);
 }
 
-nav ul {
+.nav-links {
     display: flex;
-    gap: 25px;
-    list-style: none;
+    align-items: center;
+    gap: 28px;
 }
 
-nav a {
+.nav-links a {
     color: var(--muted);
-    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     transition: .3s;
 }
 
-nav a:hover {
-    color: var(--blue);
+.nav-links a:hover {
+    color: var(--purple);
 }
 
+.nav-contact {
+    border: 1px solid var(--purple);
+    padding: 9px 17px;
+    border-radius: 5px;
+}
+
+/* HERO */
+
 .hero {
-    min-height: 90vh;
+    min-height: 88vh;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 45px;
-    padding: 70px 0;
+    position: relative;
+    padding: 90px 0;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle,rgba(133,91,255,.14),transparent 70%);
+    right: -150px;
+    top: 0;
+    pointer-events: none;
 }
 
 .hero-content {
-    flex: 1.4;
+    max-width: 850px;
+    position: relative;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #b9e8c9;
+    font: 11px 'DM Mono', monospace;
+    letter-spacing: 1px;
+    border: 1px solid rgba(114,218,151,.25);
+    background: rgba(114,218,151,.06);
+    padding: 8px 14px;
+    border-radius: 30px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6ee7a0;
+}
+
+.eyebrow {
+    margin-top: 35px;
+    color: var(--purple);
+    font: 12px 'DM Mono', monospace;
+    letter-spacing: 3px;
 }
 
 .hero h1 {
-    font-size: clamp(38px, 6vw, 65px);
-    line-height: 1.2;
-    margin: 15px 0;
+    font-size: clamp(48px,8vw,100px);
+    line-height: 1.08;
+    letter-spacing: -5px;
+    margin: 18px 0;
 }
 
 .gradient {
-    background: linear-gradient(90deg,var(--purple),var(--blue),var(--pink));
+    background: linear-gradient(100deg,var(--purple),var(--blue),var(--pink));
+    background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
 }
 
-.hero p {
-    color: var(--muted);
-    font-size: 18px;
+.hero-description {
     max-width: 650px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-top: 22px;
 }
 
-.tagline {
-    color: var(--blue);
-    letter-spacing: 3px;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.buttons {
+.hero-buttons {
     display: flex;
-    gap: 15px;
-    margin-top: 30px;
     flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
 }
 
-.btn {
-    padding: 12px 23px;
-    border-radius: 8px;
-    text-decoration: none;
-    color: white;
-    border: 1px solid var(--purple);
+.button {
+    display: inline-block;
+    padding: 13px 23px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
     transition: .3s;
 }
 
-.btn.primary {
-    background: linear-gradient(100deg,#8d75e9,#579de9);
+.button-primary {
+    background: linear-gradient(100deg,#8f72ec,#5299e5);
     border: none;
 }
 
-.btn:hover {
+.button:hover {
     transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(140,112,236,.18);
 }
 
-.profile {
-    width: 300px;
-    min-width: 250px;
-    height: 300px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 85px;
-    font-weight: bold;
-    background: linear-gradient(135deg,#9b7cf1,#5ba9ed,#e99bd2);
-    box-shadow: 0 0 65px #8b72e955;
-    border: 8px solid #ffffff15;
+.hero-bottom {
+    display: flex;
+    gap: 45px;
+    flex-wrap: wrap;
+    margin-top: 65px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
 }
+
+.hero-stat strong {
+    display: block;
+    font-size: 20px;
+}
+
+.hero-stat span {
+    font: 10px 'DM Mono',monospace;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* GENERAL SECTIONS */
 
 section {
-    padding: 85px 0;
+    padding: 100px 0;
+    border-top: 1px solid var(--border);
 }
 
-.section-title {
-    font-size: 35px;
+.section-label {
+    font: 11px 'DM Mono',monospace;
+    color: var(--purple);
+    letter-spacing: 3px;
     margin-bottom: 12px;
 }
 
-.section-subtitle {
-    color: var(--muted);
-    margin-bottom: 35px;
+.section-title {
+    font-size: clamp(30px,5vw,48px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+    margin-bottom: 15px;
 }
 
-.about-grid, .projects-grid {
+.section-intro {
+    color: var(--muted);
+    max-width: 650px;
+    margin-bottom: 42px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 25px;
+}
+
+.about-main,
+.about-side {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: 12px;
+}
+
+.about-main p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.about-main strong {
+    color: var(--white);
+}
+
+.about-side h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.info-row span:first-child {
+    color: var(--muted);
+}
+
+.info-row span:last-child {
+    text-align: right;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+}
+
+.skill-card {
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-5px);
+}
+
+.skill-number {
+    color: var(--purple);
+    font: 11px 'DM Mono',monospace;
+}
+
+.skill-card h3 {
+    font-size: 17px;
+    margin: 15px 0;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tags span {
+    padding: 6px 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: #c3c7d8;
+    font-size: 11px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
     display: grid;
     grid-template-columns: repeat(2,1fr);
     gap: 22px;
 }
 
-.card {
-    background: var(--card);
-    padding: 28px;
-    border-radius: 15px;
-    border: 1px solid #293651;
-    transition: .3s;
+.project {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    min-height: 345px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    transition: .35s;
 }
 
-.card:hover {
-    transform: translateY(-5px);
+.project:hover {
+    transform: translateY(-7px);
     border-color: var(--purple);
 }
 
-.card h3 {
-    color: var(--blue);
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: var(--muted);
-}
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-}
-
-.skill {
-    background: var(--card);
-    padding: 25px;
-    border-radius: 13px;
-    border: 1px solid #293651;
-}
-
-.skill h3 {
-    color: var(--purple);
-    margin-bottom: 15px;
-}
-
-.skills {
+.project-top {
     display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.skills span {
-    background: #263252;
-    padding: 7px 12px;
-    border-radius: 6px;
+.project-category {
+    font: 10px 'DM Mono',monospace;
+    letter-spacing: 2px;
+    color: var(--blue);
+}
+
+.project-icon {
+    font-size: 28px;
+    color: var(--purple);
+}
+
+.project h3 {
+    font-size: 25px;
+    letter-spacing: -1px;
+    margin: 30px 0 13px;
+}
+
+.project p {
+    color: var(--muted);
     font-size: 13px;
-    color: #d9ddff;
 }
 
-.project-label {
-    color: var(--pink);
+.project-tech {
+    margin-top: auto;
+    padding-top: 25px;
+    color: var(--purple);
+    font: 10px 'DM Mono',monospace;
+    line-height: 2;
+}
+
+.project-link {
+    margin-top: 15px;
+    display: inline-block;
+    color: var(--blue);
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 800;
+}
+
+/* EDUCATION */
+
+.education-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 32px;
+    max-width: 800px;
+}
+
+.education-card .year {
+    color: var(--purple);
+    font: 11px 'DM Mono',monospace;
     letter-spacing: 2px;
 }
 
-.project-card h3 {
-    font-size: 23px;
+.education-card h3 {
+    font-size: 24px;
     margin: 12px 0;
 }
 
-.project-card .tech {
-    margin-top: 18px;
+.education-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* LEARNING */
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.learning-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.learning-card h3 {
     color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.learning-card p {
+    color: var(--muted);
     font-size: 13px;
 }
 
-.education {
-    border-left: 3px solid var(--purple);
-    padding: 10px 25px;
-    background: linear-gradient(90deg,#171e38,transparent);
-}
+/* CONTACT */
 
-.education h3 {
-    font-size: 23px;
-}
-
-.education p {
-    color: var(--muted);
-}
-
-.contact {
+.contact-box {
+    padding: 65px 30px;
     text-align: center;
-    background: linear-gradient(120deg,#191a3b,#172b43);
-    padding: 50px 25px;
-    border-radius: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(167,139,250,.25);
+    background:
+        radial-gradient(circle at 20% 0%,rgba(167,139,250,.14),transparent 45%),
+        radial-gradient(circle at 90% 100%,rgba(105,183,255,.12),transparent 45%),
+        var(--surface);
 }
 
-.contact p {
+.contact-box h2 {
+    font-size: clamp(32px,5vw,55px);
+    letter-spacing: -2px;
+}
+
+.contact-box p {
+    max-width: 580px;
     color: var(--muted);
-    margin: 15px auto 25px;
+    margin: 17px auto 28px;
 }
 
-.contact a {
-    margin: 7px;
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
 }
+
+/* FOOTER */
 
 footer {
-    text-align: center;
-    padding: 25px;
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
     color: var(--muted);
-    border-top: 1px solid #293651;
+    font: 10px 'DM Mono',monospace;
 }
 
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* MOBILE */
+
 @media(max-width:850px) {
-    .hero {
-        flex-direction: column-reverse;
-        text-align: center;
+    .nav-links {
+        gap: 12px;
     }
 
-    .buttons {
-        justify-content: center;
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
     }
 
     .skills-grid {
         grid-template-columns: repeat(2,1fr);
     }
-
-    nav ul {
-        gap: 12px;
-        font-size: 13px;
-    }
 }
 
 @media(max-width:600px) {
-    nav {
-        flex-direction: column;
-        gap: 15px;
+    .container {
+        width: 90%;
     }
 
-    nav ul {
+    nav {
+        flex-direction: column;
+        gap: 14px;
+        padding: 15px 0;
+    }
+
+    .nav-links {
         flex-wrap: wrap;
         justify-content: center;
     }
 
-    .about-grid,.projects-grid,.skills-grid {
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 85px 0;
+    }
+
+    .projects-grid,
+    .skills-grid,
+    .learning-grid {
         grid-template-columns: 1fr;
     }
 
-    .profile {
-        width: 210px;
-        height: 210px;
-        font-size: 60px;
+    section {
+        padding: 70px 0;
+    }
+
+    .hero-bottom {
+        gap: 25px;
     }
 }
 </style>
@@ -329,87 +582,200 @@ footer {
 
 <body>
 
+<!-- NAVIGATION -->
+
 <header>
 <nav class="container">
-    <div class="logo">SAHANA<span>.</span></div>
-    <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
+
+    <a href="#home" class="logo">SAHANA<span>.</span></a>
+
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-contact">Contact ↗</a>
+    </div>
+
 </nav>
 </header>
 
-<main class="container">
+<main>
 
+<!-- HERO -->
+
+<div class="container">
 <section class="hero" id="home">
 
     <div class="hero-content">
-        <div class="tagline">AI & DATA SCIENCE ENGINEERING STUDENT</div>
 
-        <h1>Hello, I'm <span class="gradient">Sahana Bennur</span></h1>
+        <div class="availability">
+            <span class="dot"></span>
+            OPEN TO LEARNING & COLLABORATION
+        </div>
 
-        <p>
-            An enthusiastic Artificial Intelligence and Data Science
-            engineering student passionate about technology,
-            machine learning, software development and solving
-            real-world problems through innovative solutions.
+        <div class="eyebrow">HELLO, WORLD. I'M</div>
+
+        <h1>
+            Sahana<br>
+            <span class="gradient">Bennur.</span>
+        </h1>
+
+        <p class="hero-description">
+            An AI & Data Science engineering student with a passion
+            for building intelligent applications, exploring emerging
+            technologies and transforming ideas into practical
+            software solutions.
         </p>
 
-        <div class="buttons">
-            <a href="#projects" class="btn primary">Explore Projects</a>
-            <a href="#contact" class="btn">Contact Me</a>
+        <div class="hero-buttons">
+            <a href="#projects" class="button button-primary">
+                EXPLORE MY WORK ↗
+            </a>
+
+            <a href="#contact" class="button">
+                LET'S CONNECT
+            </a>
         </div>
+
+        <div class="hero-bottom">
+
+            <div class="hero-stat">
+                <strong>AI & DS</strong>
+                <span>Specialization</span>
+            </div>
+
+            <div class="hero-stat">
+                <strong>Python</strong>
+                <span>Programming</span>
+            </div>
+
+            <div class="hero-stat">
+                <strong>2+</strong>
+                <span>Featured Projects</span>
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="profile">SB</div>
-
 </section>
+</div>
+
+<!-- ABOUT -->
 
 <section id="about">
+<div class="container">
 
-    <h2 class="section-title">About Me</h2>
-    <p class="section-subtitle">A little introduction about my journey.</p>
+    <div class="section-label">01 / ABOUT ME</div>
+
+    <h2 class="section-title">
+        Beyond code.<br>
+        <span class="gradient">Driven by curiosity.</span>
+    </h2>
+
+    <p class="section-intro">
+        I am passionate about learning technology and using it
+        to solve meaningful real-world problems.
+    </p>
 
     <div class="about-grid">
 
-        <div class="card">
-            <h3>Who Am I?</h3>
+        <div class="about-main">
+
             <p>
-                I am Sahana Bennur, a second-year engineering student
-                specializing in Artificial Intelligence and Data Science
-                at Sambhram Institute of Technology.
-                I enjoy exploring emerging technologies and building
-                practical software solutions.
+                I'm <strong>Sahana Bennur</strong>, a second-year
+                Bachelor of Engineering student specializing in
+                <strong>Artificial Intelligence and Data Science</strong>
+                at Sambhram Institute of Technology, Bengaluru.
             </p>
+
+            <p>
+                My interests span across Python programming,
+                machine learning, data science, web development
+                and software engineering.
+            </p>
+
+            <p>
+                I enjoy building projects that combine technology
+                with real-world impact. My work includes an
+                Explainable AI-based employee attrition prediction
+                system and FoodBridge, a smart food donation
+                and distribution platform.
+            </p>
+
+            <p>
+                I am continuously strengthening my programming
+                fundamentals, data structures and algorithms,
+                and development skills through practical projects
+                and coding practice.
+            </p>
+
         </div>
 
-        <div class="card">
-            <h3>My Career Goals</h3>
-            <p>
-                I aspire to grow as a software developer and AI/ML
-                professional. I am continuously improving my programming,
-                analytical thinking, data structures and algorithms,
-                and full-stack development skills.
-            </p>
+        <div class="about-side">
+
+            <h3>QUICK PROFILE</h3>
+
+            <div class="info-row">
+                <span>Name</span>
+                <span>Sahana Bennur</span>
+            </div>
+
+            <div class="info-row">
+                <span>Field</span>
+                <span>AI & Data Science</span>
+            </div>
+
+            <div class="info-row">
+                <span>College</span>
+                <span>Sambhram Institute of Technology</span>
+            </div>
+
+            <div class="info-row">
+                <span>Location</span>
+                <span>Bengaluru, India</span>
+            </div>
+
+            <div class="info-row">
+                <span>Interests</span>
+                <span>AI / ML / Development</span>
+            </div>
+
+            <div class="info-row">
+                <span>Career Goal</span>
+                <span>Software & AI Engineering</span>
+            </div>
+
         </div>
 
     </div>
+
+</div>
 </section>
 
-<section id="skills">
+<!-- SKILLS -->
 
-    <h2 class="section-title">Technical Skills</h2>
-    <p class="section-subtitle">Technologies and tools I work with and explore.</p>
+<section id="skills">
+<div class="container">
+
+    <div class="section-label">02 / TECHNICAL EXPERTISE</div>
+
+    <h2 class="section-title">
+        My technology <span class="gradient">stack.</span>
+    </h2>
+
+    <p class="section-intro">
+        Technologies I have worked with and continue to explore
+        through learning and hands-on development.
+    </p>
 
     <div class="skills-grid">
 
-        <div class="skill">
-            <h3>Programming Languages</h3>
-            <div class="skills">
+        <div class="skill-card">
+            <div class="skill-number">01 / PROGRAMMING</div>
+            <h3>Languages</h3>
+            <div class="skill-tags">
                 <span>Python</span>
                 <span>Java</span>
                 <span>SQL</span>
@@ -417,21 +783,31 @@ footer {
             </div>
         </div>
 
-        <div class="skill">
+        <div class="skill-card">
+            <div class="skill-number">02 / FRONTEND</div>
             <h3>Web Development</h3>
-            <div class="skills">
+            <div class="skill-tags">
                 <span>HTML</span>
                 <span>CSS</span>
                 <span>React.js</span>
-                <span>FastAPI</span>
             </div>
         </div>
 
-        <div class="skill">
+        <div class="skill-card">
+            <div class="skill-number">03 / BACKEND</div>
+            <h3>Backend Development</h3>
+            <div class="skill-tags">
+                <span>FastAPI</span>
+                <span>Python</span>
+                <span>REST APIs</span>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-number">04 / DATA & AI</div>
             <h3>AI & Data Science</h3>
-            <div class="skills">
+            <div class="skill-tags">
                 <span>Machine Learning</span>
-                <span>Data Analysis</span>
                 <span>Pandas</span>
                 <span>Scikit-learn</span>
                 <span>SHAP</span>
@@ -440,176 +816,378 @@ footer {
             </div>
         </div>
 
-        <div class="skill">
-            <h3>Database</h3>
-            <div class="skills">
+        <div class="skill-card">
+            <div class="skill-number">05 / DATABASE</div>
+            <h3>Data Management</h3>
+            <div class="skill-tags">
                 <span>PostgreSQL</span>
                 <span>SQL</span>
             </div>
         </div>
 
-        <div class="skill">
-            <h3>DevOps & Cloud Tools</h3>
-            <div class="skills">
+        <div class="skill-card">
+            <div class="skill-number">06 / DEVOPS</div>
+            <h3>Development Tools</h3>
+            <div class="skill-tags">
                 <span>Git</span>
                 <span>GitHub</span>
                 <span>Docker</span>
                 <span>Jenkins</span>
                 <span>Maven</span>
                 <span>SonarQube</span>
-                <span>Grafana</span>
-                <span>AWS</span>
                 <span>Kubernetes</span>
+                <span>AWS</span>
+                <span>Grafana</span>
                 <span>Linux</span>
             </div>
         </div>
 
-        <div class="skill">
-            <h3>Professional Skills</h3>
-            <div class="skills">
-                <span>Problem Solving</span>
-                <span>Analytical Thinking</span>
-                <span>Team Collaboration</span>
-                <span>Continuous Learning</span>
-            </div>
-        </div>
-
     </div>
+
+</div>
 </section>
 
-<section id="projects">
+<!-- PROJECTS -->
 
-    <h2 class="section-title">My Projects</h2>
-    <p class="section-subtitle">Applying technology to meaningful real-world challenges.</p>
+<section id="projects">
+<div class="container">
+
+    <div class="section-label">03 / SELECTED WORK</div>
+
+    <h2 class="section-title">
+        Projects that turn<br>
+        <span class="gradient">ideas into impact.</span>
+    </h2>
+
+    <p class="section-intro">
+        Practical applications built while exploring AI,
+        software development and technology for social impact.
+    </p>
 
     <div class="projects-grid">
 
-        <div class="card project-card">
-            <div class="project-label">MACHINE LEARNING · COMPLETED</div>
-            <h3>AttritionAI – Employee Attrition Prediction</h3>
+        <article class="project">
 
-            <p>
-                Developed a machine-learning system to predict employee
-                attrition using an employee HR dataset.
-                Implemented Decision Tree and Random Forest models
-                and explored Explainable AI techniques using SHAP
-                and LIME to interpret predictions.
-                Created an interactive Streamlit dashboard.
-            </p>
-
-            <div class="tech">
-                Python | Machine Learning | SHAP | LIME | Streamlit
+            <div class="project-top">
+                <span class="project-category">01 / MACHINE LEARNING</span>
+                <span class="project-icon">◈</span>
             </div>
 
-            <br>
-            <a class="btn" href="https://github.com/sahana-cloud28/employee-attrition-xai" target="_blank">
-                View Project →
+            <h3>AttritionAI</h3>
+
+            <p>
+                An Employee Attrition Prediction system using
+                machine learning and Explainable AI. It explores
+                employee attrition patterns through Decision Tree
+                and Random Forest models, with SHAP and LIME
+                to help interpret model predictions.
+                Includes an interactive Streamlit dashboard
+                for data exploration and model comparison.
+            </p>
+
+            <div class="project-tech">
+                PYTHON · SCIKIT-LEARN · SHAP · LIME · STREAMLIT
+            </div>
+
+            <a class="project-link"
+               href="https://github.com/sahana-cloud28/employee-attrition-xai"
+               target="_blank"
+               rel="noopener noreferrer">
+                VIEW GITHUB PROJECT ↗
             </a>
-        </div>
 
-        <div class="card project-card">
-            <div class="project-label">FULL STACK · IN DEVELOPMENT</div>
-            <h3>FoodBridge – Smart Food Donation Platform</h3>
+        </article>
+
+        <article class="project">
+
+            <div class="project-top">
+                <span class="project-category">02 / FULL-STACK DEVELOPMENT</span>
+                <span class="project-icon">✳</span>
+            </div>
+
+            <h3>FoodBridge</h3>
 
             <p>
-                Developing a social-impact platform that connects
-                surplus-food donors with verified NGOs.
-                Features include food donation management,
-                NGO verification, smart donor-NGO matching,
-                location-based discovery, food forecasting
-                and donation tracking.
+                A smart food donation and distribution platform
+                designed to connect restaurants, hostels and
+                event organizers with verified NGOs.
+                The platform aims to streamline food donations
+                through smart donor-NGO matching, location-based
+                discovery, donation tracking and expiry alerts.
             </p>
 
-            <div class="tech">
-                Python | FastAPI | React.js | PostgreSQL | AI/ML
+            <div class="project-tech">
+                PYTHON · FASTAPI · REACT · POSTGRESQL
             </div>
-        </div>
+
+            <span class="project-link">
+                IN DEVELOPMENT
+            </span>
+
+        </article>
+
+        <article class="project">
+
+            <div class="project-top">
+                <span class="project-category">03 / WEB DEVELOPMENT</span>
+                <span class="project-icon">⌕</span>
+            </div>
+
+            <h3>FindIt</h3>
+
+            <p>
+                A Lost and Found web application concept
+                designed to help people report lost belongings
+                and discover matching found-item reports.
+                Explores intelligent matching using text
+                embeddings and a simple user-facing interface.
+            </p>
+
+            <div class="project-tech">
+                HTML · CSS · JAVASCRIPT · AI MATCHING
+            </div>
+
+            <span class="project-link">
+                PROJECT IN PROGRESS
+            </span>
+
+        </article>
+
+        <article class="project">
+
+            <div class="project-top">
+                <span class="project-category">04 / PERSONAL BRAND</span>
+                <span class="project-icon">↗</span>
+            </div>
+
+            <h3>Personal Portfolio</h3>
+
+            <p>
+                A personal portfolio website showcasing my
+                academic background, technical interests,
+                development skills and projects.
+                Designed as a central place to present
+                my work and professional journey.
+            </p>
+
+            <div class="project-tech">
+                HTML · CSS · RESPONSIVE WEB DESIGN
+            </div>
+
+            <span class="project-link">
+                YOU ARE VIEWING IT
+            </span>
+
+        </article>
 
     </div>
+
+</div>
 </section>
+
+<!-- EDUCATION -->
 
 <section id="education">
+<div class="container">
 
-    <h2 class="section-title">Education</h2>
-    <p class="section-subtitle">My academic background.</p>
+    <div class="section-label">04 / EDUCATION</div>
 
-    <div class="education">
+    <h2 class="section-title">
+        My academic <span class="gradient">journey.</span>
+    </h2>
 
-        <h3>Bachelor of Engineering (B.E.)</h3>
+    <p class="section-intro">
+        Building the foundation for a career in technology.
+    </p>
 
-        <p><strong>Artificial Intelligence and Data Science</strong></p>
+    <div class="education-card">
 
-        <p>Sambhram Institute of Technology, Bengaluru</p>
+        <div class="year">CURRENTLY PURSUING</div>
 
-        <p>Second Year Engineering Student</p>
-
-    </div>
-</section>
-
-<section id="learning">
-
-    <h2 class="section-title">Continuous Learning</h2>
-    <p class="section-subtitle">Building strong foundations for my career.</p>
-
-    <div class="about-grid">
-
-        <div class="card">
-            <h3>Data Structures & Algorithms</h3>
-            <p>
-                Practising Python-based problem solving and
-                developing logical thinking through LeetCode
-                challenges.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Practical Development</h3>
-            <p>
-                Improving my skills through hands-on projects,
-                backend and frontend development, database
-                integration and version control with GitHub.
-            </p>
-        </div>
-
-    </div>
-</section>
-
-<section id="contact">
-
-    <div class="contact">
-
-        <h2 class="section-title">Let's Connect!</h2>
+        <h3>Bachelor of Engineering</h3>
 
         <p>
-            I am open to learning opportunities, technical
-            collaborations, internships and connecting with
-            people passionate about technology.
+            Artificial Intelligence and Data Science
         </p>
 
-        <a href="https://github.com/sahana-cloud28"
-           class="btn primary" target="_blank">
-            GitHub Profile
-        </a>
+        <p>
+            <strong>Sambhram Institute of Technology</strong>
+        </p>
 
-        <a href="https://www.linkedin.com/"
-           class="btn" target="_blank">
-            LinkedIn
-        </a>
+        <p>
+            Bengaluru, Karnataka, India
+        </p>
 
-        <p style="font-size:13px">
-            Add your personal email and LinkedIn profile URL here.
+        <p>
+            Second Year Engineering Student
         </p>
 
     </div>
 
+</div>
+</section>
+
+<!-- LEARNING -->
+
+<section id="learning">
+<div class="container">
+
+    <div class="section-label">05 / GROWTH & DEVELOPMENT</div>
+
+    <h2 class="section-title">
+        Always learning.<br>
+        <span class="gradient">Always building.</span>
+    </h2>
+
+    <p class="section-intro">
+        My focus areas as I continue developing
+        my technical and professional capabilities.
+    </p>
+
+    <div class="learning-grid">
+
+        <div class="learning-card">
+            <h3>Problem Solving & DSA</h3>
+            <p>
+                Practising Python-based data structures
+                and algorithms and developing logical
+                thinking through LeetCode challenges.
+            </p>
+        </div>
+
+        <div class="learning-card">
+            <h3>Artificial Intelligence</h3>
+            <p>
+                Exploring machine learning, model evaluation,
+                explainability and practical applications
+                of data-driven systems.
+            </p>
+        </div>
+
+        <div class="learning-card">
+            <h3>Full-Stack Development</h3>
+            <p>
+                Building applications using frontend
+                technologies, Python backend frameworks,
+                APIs and relational databases.
+            </p>
+        </div>
+
+        <div class="learning-card">
+            <h3>Cloud & DevOps</h3>
+            <p>
+                Learning Git workflows, Docker,
+                Kubernetes, Jenkins and AWS deployment
+                fundamentals.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- CAREER -->
+
+<section id="career">
+<div class="container">
+
+    <div class="section-label">06 / PROFESSIONAL DIRECTION</div>
+
+    <h2 class="section-title">
+        Where I want <span class="gradient">to go.</span>
+    </h2>
+
+    <div class="learning-grid">
+
+        <div class="learning-card">
+            <h3>Software Development</h3>
+            <p>
+                Interested in designing and building
+                practical, reliable software applications
+                and improving my engineering fundamentals.
+            </p>
+        </div>
+
+        <div class="learning-card">
+            <h3>AI & Data Science</h3>
+            <p>
+                Interested in intelligent systems,
+                machine learning, data analysis
+                and explainable AI.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+    <div class="contact-box">
+
+        <div class="section-label">07 / GET IN TOUCH</div>
+
+        <h2>
+            Let's build<br>
+            <span class="gradient">something meaningful.</span>
+        </h2>
+
+        <p>
+            Interested in technology, meaningful projects,
+            internships and opportunities to learn and
+            collaborate. Feel free to connect with me.
+        </p>
+
+        <div class="social-links">
+
+            <a class="button button-primary"
+               href="https://github.com/sahana-cloud28"
+               target="_blank"
+               rel="noopener noreferrer">
+                GITHUB ↗
+            </a>
+
+            <a class="button"
+               href="https://www.linkedin.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                LINKEDIN ↗
+            </a>
+
+            <!-- Replace this with your actual email -->
+            <a class="button"
+               href="mailto:your-email@example.com">
+                EMAIL ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-    <p>© 2026 Sahana Bennur | Designed & Developed with HTML and CSS</p>
-    <p>Learning Today. Building Tomorrow.</p>
+<div class="container footer-content">
+
+    <span>© 2026 SAHANA BENNUR</span>
+
+    <span>DESIGNED WITH PURPOSE. BUILT WITH CURIOSITY.</span>
+
+    <a href="#home">BACK TO TOP ↑</a>
+
+</div>
 </footer>
 
 </body>
 </html>
+
